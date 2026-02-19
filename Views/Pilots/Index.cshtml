@@ -1,0 +1,47 @@
+﻿@model IEnumerable<PortSpatialProiect.Models.Pilot>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NumeComplet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Grad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AniExperienta)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumeComplet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Grad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AniExperienta)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PilotId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.PilotId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.PilotId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
